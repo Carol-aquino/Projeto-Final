@@ -167,3 +167,13 @@ button {
     left: 20px;
 
 }
+.login-card *{
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: white !important;
+}
+
+.login-card input{
+    background: white !important;
+    color: black !important;
+}
