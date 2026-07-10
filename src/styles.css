@@ -15,7 +15,6 @@ div#carousel {
     margin-top: 80px;
 }
 
-
 div#carousel-title a {
     text-decoration: none;
 }
@@ -36,7 +35,7 @@ header ul {
 }
 
 ul {
-	display: inline-block;
+    display: inline-block;
 }
 
 header {
@@ -109,6 +108,7 @@ footer div {
 button:hover {
     background: #1b357e;
 }
+
 button {
     background: #1351d8;
     color: #fff;
@@ -151,29 +151,16 @@ button {
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
-
     background: rgba(19,81,216,0.8);
     color: #fff;
     border: none;
     border-radius: 50%;
     width: 45px;
     height: 45px;
-
     cursor: pointer;
     font-size: 20px;
 }
 
 .btn-carousel.left {
     left: 20px;
-
-}
-.login-card *{
-    opacity: 1 !important;
-    visibility: visible !important;
-    color: white !important;
-}
-
-.login-card input{
-    background: white !important;
-    color: black !important;
 }

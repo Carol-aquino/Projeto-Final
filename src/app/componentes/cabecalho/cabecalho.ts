@@ -12,7 +12,14 @@ export class Cabecalho {
   constructor(private router: Router) {}
 
   logout(): void {
-    localStorage.removeItem('usuario');
+    // Proteção para não quebrar o SSR (Server-Side Rendering)
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('usuario');      // Remove o login
+      localStorage.removeItem('nomeUsuario');  // Remove o nome para pedir de novo
+      localStorage.removeItem('receitas');     // Zera as finanças da tabela
+      // Se você tiver criado chaves para 'despesas' no futuro, apague-as aqui também!
+    }
+    
     this.router.navigate(['/login']);
   }
 

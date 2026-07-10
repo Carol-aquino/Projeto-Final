@@ -1,318 +1,132 @@
 @if(!nomeUsuario){
 
-
 <div class="container-login">
 
-
     <div class="card boas-vindas">
-
 
         <h2>
             👋 Bem-vindo ao Brain Finance!
         </h2>
 
-
         <p>
-
             Antes de acessar seu painel financeiro,
             como podemos chamar você?
-
         </p>
 
-
-
         <input
-
         type="text"
-
         [(ngModel)]="nomeDigitado"
-
         placeholder="Digite seu nome">
 
-
-        
-
         <button
-
         class="btn-start"
-
         (click)="salvarNome()">
-
-
         Continuar
-
-
         </button>
-
 
     </div>
 
-
 </div>
-
-
 
 }
 
-
-
 @if(nomeUsuario){
-
-
 
 <div class="titulo">
 
-
 <h1>
-
 👋 Olá, {{nomeUsuario}}!
-
 </h1>
 
-
 <p>
-
 Bem-vindo ao seu painel financeiro.
-
 </p>
 
-
 </div>
-
-
-
 
 
 <div class="acoes">
 
-
 <button
-
 routerLink="/receita"
-
 class="btn btn-success">
-
-
 💰 Nova Receita
-
-
 </button>
 
-
-
+<!-- Nota: Se a sua função no TS se chama logout(), mude de sair() para logout() aqui -->
 <button
-
 class="btn btn-danger"
-
 (click)="sair()">
-
-
-
 🚪 Sair
-
-
-
 </button>
-
 
 </div>
-
-
-
 
 
 <div class="alerta-saldo">
 
-
 <h3>
-
-
 {{mensagemSaldo().emoji}}
-
-
 {{mensagemSaldo().texto}}
-
-
 </h3>
 
-
 </div>
-
-
-
-
-
 
 
 <div class="cards">
 
-
-
 <div class="card saldo">
-
-
-<h5>
-
-💰 Saldo Atual
-
-</h5>
-
-
-<h2>
-
-R$ {{saldo}}
-
-</h2>
-
-
+<h5>💰 Saldo Atual</h5>
+<h2>R$ {{saldo}}</h2>
 </div>
-
-
-
-
 
 <div class="card receita">
-
-
-<h5>
-
-📈 Receitas
-
-</h5>
-
-
-<h2>
-
-R$ {{receitas}}
-
-</h2>
-
-
+<h5>📈 Receitas</h5>
+<h2>R$ {{receitas}}</h2>
 </div>
-
-
-
-
 
 <div class="card despesa">
-
-
-<h5>
-
-📉 Despesas
-
-</h5>
-
-
-<h2>
-
-R$ {{despesas}}
-
-</h2>
-
-
+<h5>📉 Despesas</h5>
+<h2>R$ {{despesas}}</h2>
 </div>
-
-
-
-
 
 <div class="card economia">
-
-
-<h5>
-
-🎯 Economia
-
-</h5>
-
-
-<h2>
-
-{{economia}}%
-
-</h2>
-
-
+<h5>🎯 Economia</h5>
+<h2>{{economia}}%</h2>
 </div>
 
-
 </div>
-
-
-
-
 
 
 <div class="grafico">
-
-
-<h2>
-
-📊 Evolução Financeira
-
-</h2>
-
-
-<p>
-
-Em breve você poderá visualizar gráficos
-da sua evolução financeira.
-
-</p>
-
-
+<h2>📊 Evolução Financeira</h2>
+<p>Em breve você poderá visualizar gráficos da sua evolução financeira.</p>
 </div>
 
 
-
-
-
-
+<!-- SEÇÃO DE MOVIMENTAÇÕES ATUALIZADA -->
 <div class="movimentacoes">
+    <h2>💸 Últimas movimentações</h2>
 
-
-<h2>
-
-💸 Últimas movimentações
-
-</h2>
-
-
-
-<p>
-
-Nenhuma movimentação cadastrada.
-
-</p>
-
-
+    @if(movimentacoes.length === 0) {
+        <p>Nenhuma movimentação cadastrada.</p>
+    } @else {
+        <ul style="list-style: none; padding: 0; margin-top: 15px;">
+            @for(mov of movimentacoes; track $index) {
+                <li style="display: flex; justify-content: space-between; padding: 12px 10px; border-bottom: 1px solid #e0e0e0; background-color: #f9f9f9; margin-bottom: 5px; border-radius: 8px;">
+                    <!-- Se o campo de texto da sua receita for outro (ex: mov.nome), altere abaixo -->
+                    <span style="font-weight: 500; color: #35534A;">{{ mov.descricao || 'Receita cadastrada' }}</span>
+                    <strong style="color: #084A24;">+ R$ {{ mov.valor }}</strong>
+                </li>
+            }
+        </ul>
+    }
 </div>
-
-
-
-
 
 
 <div class="metas">
-
-
-<h2>
-
-🎯 Minhas Metas
-
-</h2>
-
-
-<p>
-
-Você ainda não possui metas cadastradas.
-
-</p>
-
-
+<h2>🎯 Minhas Metas</h2>
+<p>Você ainda não possui metas cadastradas.</p>
 </div>
-
-
 
 }
