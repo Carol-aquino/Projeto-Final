@@ -1,0 +1,64 @@
+<div class="receita-container">
+
+    <div class="receita-card">
+
+        <h1>💰 Nova Receita</h1>
+
+        <p>
+            Cadastre uma nova entrada financeira.
+        </p>
+
+        <label>Descrição</label>
+
+        <input
+            type="text"
+            [(ngModel)]="descricao"
+            placeholder="Ex.: Salário">
+
+        <label>Categoria</label>
+
+        <select [(ngModel)]="categoria">
+
+            <option value="">Selecione</option>
+
+            <option value="Salário">Salário</option>
+
+            <option value="Freelancer">Freelancer</option>
+
+            <option value="Investimento">Investimento</option>
+
+            <option value="Outros">Outros</option>
+
+        </select>
+
+        <label>Valor</label>
+
+        <input
+            type="number"
+            [(ngModel)]="valor"
+            placeholder="0,00">
+
+        <label>Data</label>
+
+        <input
+            type="date"
+            [(ngModel)]="data">
+
+        <label>Observação</label>
+
+        <textarea
+            rows="4"
+            [(ngModel)]="observacao"
+            placeholder="Opcional"></textarea>
+
+        <button
+            class="btn-salvar"
+            (click)="salvarReceita()">
+
+            Salvar Receita
+
+        </button>
+
+    </div>
+
+</div>

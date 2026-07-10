@@ -1,65 +1,203 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
-import { VehicleService } from '../../vehicle.service';
-import { Vehicle } from '../../vehicle';
+import { DashboardService } from '../../services/dashboard.service';
+import { Dashboard } from '../../models/dashboard';
+
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css']
+
+selector:'app-dashboard',
+
+standalone:true,
+
+imports:[
+  CommonModule,
+  FormsModule,
+  RouterModule
+],
+
+templateUrl:'./dashboard.component.html',
+
+styleUrls:['./dashboard.component.css']
+
 })
+
+
 export class DashboardComponent implements OnInit {
 
-  vehicles: Vehicle[] = [];
 
-  selectedVehicle!: Vehicle;
+nomeUsuario = '';
 
-  vin = '';
+nomeDigitado = '';
 
-  vehicleData: any = null;
 
-  constructor(private vehicleService: VehicleService) {}
+saldo = 0;
 
-  ngOnInit(): void {
+receitas = 0;
 
-    this.vehicleService.getVehicles().subscribe(res => {
+despesas = 0;
 
-      this.vehicles = res.vehicles;
+economia = 0;
 
-      this.selectedVehicle = this.vehicles[0];
 
-    });
+movimentacoes:any[] = [];
 
-  }
+receitasSalvas:any[] = [];
 
-  onVehicleChange(index: string){
 
-    this.selectedVehicle = this.vehicles[+index];
 
-  }
+constructor(
+private dashboardService: DashboardService
+){}
 
-  buscarVIN(){
 
-    this.vehicleService.getVehicleData(this.vin).subscribe({
 
-      next:(res)=>{
+ngOnInit():void{
 
-        this.vehicleData = res;
 
-      },
+if(typeof window !== 'undefined'){
 
-      error:()=>{
 
-        alert("VIN não encontrado!");
+const nomeSalvo = localStorage.getItem('nomeUsuario');
 
-      }
 
-    });
+if(nomeSalvo){
 
-  }
+this.nomeUsuario = nomeSalvo;
+
+this.carregarReceitas();
+
+}
+
+
+}
+
+
+}
+
+
+
+salvarNome(){
+
+
+this.nomeUsuario = this.nomeDigitado;
+
+
+if(typeof window !== 'undefined'){
+
+localStorage.setItem(
+'nomeUsuario',
+this.nomeUsuario
+);
+
+
+}
+
+
+this.carregarReceitas();
+
+
+}
+
+
+
+carregarReceitas(){
+
+
+if(typeof window !== 'undefined'){
+
+
+this.receitasSalvas = JSON.parse(
+
+localStorage.getItem('receitas') || '[]'
+
+);
+
+
+}
+
+
+this.movimentacoes = this.receitasSalvas;
+
+
+this.receitas = 0;
+
+this.saldo = 0;
+
+
+
+this.receitasSalvas.forEach(receita=>{
+
+
+this.receitas += Number(receita.valor);
+
+
+this.saldo += Number(receita.valor);
+
+
+});
+
+
+
+}
+
+
+
+sair(){
+
+
+localStorage.removeItem('nomeUsuario');
+
+localStorage.removeItem('receitas');
+
+
+this.nomeUsuario='';
+
+this.nomeDigitado='';
+
+
+this.saldo=0;
+
+this.receitas=0;
+
+
+}
+
+
+
+mensagemSaldo(){
+
+
+if(this.saldo >= 0){
+
+
+return{
+
+emoji:'🟢',
+
+texto:'Seu saldo está saudável. Continue assim!'
+
+};
+
+
+}
+
+
+return{
+
+
+emoji:'🔴',
+
+texto:'Você gastou mais do que recebeu este mês.'
+
+};
+
+
+}
+
+
 
 }

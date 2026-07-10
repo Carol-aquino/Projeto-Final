@@ -1,62 +1,463 @@
-.home-container{
+/* =======================================================
+   GERAL
+======================================================= */
 
-    width:100%;
-    min-height:100vh;
+body{
 
-    background:url('/img/ranger%20storm-2.webp') center center/cover no-repeat;
+    margin:0;
+    padding:0;
 
-    display:flex;
+    background:#FFFFFF;
 
-    justify-content:center;
+    font-family:Arial, Helvetica, sans-serif;
 
-    align-items:center;
-
-    padding:30px;
 }
 
-.welcome-card{
 
-    width:550px;
+/* =======================================================
+   CARROSSEL
+======================================================= */
 
-    padding:45px;
+.carousel{
+
+    margin-bottom:70px;
+
+}
+
+.carousel img{
+
+    width:100%;
+
+    height:650px;
+
+    object-fit:cover;
+
+}
+
+
+/* Overlay escuro */
+
+.carousel-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.35);
+
+}
+
+
+/* Setas */
+
+.carousel-control-prev,
+.carousel-control-next{
+
+    width:45px;
+    height:45px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    background:rgba(4,38,30,.75);
+
+    border-radius:50%;
+
+    opacity:.9;
+
+}
+
+.carousel-control-prev{
+
+    left:20px;
+
+}
+
+.carousel-control-next{
+
+    right:20px;
+
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover{
+
+    background:#04261E;
+
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+
+    width:18px;
+    height:18px;
+
+}
+
+
+/* Bolinhas */
+
+.carousel-indicators{
+
+    margin-bottom:20px;
+
+}
+
+.carousel-indicators button{
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    margin:0 5px;
+
+}
+
+
+/* =======================================================
+   HERO
+======================================================= */
+
+.hero{
 
     text-align:center;
 
-    background:rgba(255,255,255,.18);
+    padding:20px 20px 100px;
 
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
+}
 
-    border:1px solid rgba(255,255,255,.3);
+.hero h1{
+
+    font-size:60px;
+
+    color:#04261E;
+
+    font-weight:bold;
+
+    margin-bottom:20px;
+
+}
+
+.hero h2{
+
+    font-size:38px;
+
+    color:#084A24;
+
+    max-width:900px;
+
+    margin:auto;
+
+    line-height:55px;
+
+}
+
+.hero p{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    color:#666;
+
+}
+
+.hero .btn{
+
+    margin-top:40px;
+
+    background:#F26716;
+
+    color:white;
+
+    border:none;
+
+    border-radius:40px;
+
+    padding:15px 40px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.hero .btn:hover{
+
+    background:#04261E;
+
+}
+
+
+/* =======================================================
+   FUNCIONALIDADES
+======================================================= */
+
+.cards{
+
+    background:#F2EDD5;
+
+    padding:100px 60px;
+
+}
+
+.cards h2{
+
+    text-align:center;
+
+    color:#04261E;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    margin-bottom:60px;
+
+}
+
+.card-home{
+
+    background:#FFFFFF;
 
     border-radius:20px;
 
-    box-shadow:0 15px 35px rgba(0,0,0,.45);
+    padding:35px;
 
-    color:white;
+    text-align:center;
+
+    height:100%;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
 }
 
-.logo{
+.card-home:hover{
 
-    width:90px;
+    transform:translateY(-8px);
+
+}
+
+.card-home h4{
+
+    color:#F26716;
+
+    font-size:28px;
 
     margin-bottom:20px;
+
 }
 
-.welcome-card h2{
+.card-home p{
 
-    font-size:34px;
-
-    margin-bottom:20px;
-
-    color:white;
-}
-
-.welcome-card p{
+    color:#555;
 
     font-size:18px;
 
-    color:#f1f1f1;
+    line-height:30px;
+
+}
+
+
+/* =======================================================
+   DEPOIMENTOS
+======================================================= */
+
+.depoimentos{
+
+    background:#FFFFFF;
+
+    padding:100px 60px;
+
+}
+
+.depoimentos h2{
+
+    text-align:center;
+
+    color:#04261E;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    margin-bottom:60px;
+
+}
+
+.depoimento{
+
+    background:#F8F8F8;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    height:100%;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.depoimento:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.depoimento h1{
+
+    font-size:28px;
+
+}
+
+.depoimento h5{
+
+    color:#04261E;
+
+    font-size:22px;
+
+    margin:20px 0;
+
+}
+
+.depoimento p{
+
+    color:#555;
 
     line-height:30px;
+
+}
+
+
+/* =======================================================
+   RESPONSIVO
+======================================================= */
+
+@media(max-width:992px){
+
+.carousel img{
+
+    height:420px;
+
+}
+
+.hero h1{
+
+    font-size:45px;
+
+}
+
+.hero h2{
+
+    font-size:30px;
+
+    line-height:42px;
+
+}
+
+.hero p{
+
+    font-size:18px;
+
+}
+
+.cards,
+.depoimentos{
+
+    padding:70px 25px;
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+.carousel img{
+
+    height:260px;
+
+}
+
+.hero{
+
+    padding:20px 20px 70px;
+
+}
+
+.hero h1{
+
+    font-size:34px;
+
+}
+
+.hero h2{
+
+    font-size:24px;
+
+    line-height:34px;
+
+}
+
+.hero p{
+
+    font-size:17px;
+
+    line-height:28px;
+
+}
+
+.hero .btn{
+
+    width:100%;
+
+    font-size:18px;
+
+}
+
+.cards h2,
+.depoimentos h2{
+
+    font-size:30px;
+
+}
+
+.card-home{
+
+    margin-bottom:25px;
+
+}
+
+.carousel-control-prev,
+.carousel-control-next{
+
+    width:35px;
+    height:35px;
+
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+
+    width:14px;
+    height:14px;
+
+}
+
 }

@@ -2,9 +2,11 @@ import { Routes } from '@angular/router';
 
 import { Login } from './componentes/login/login';
 import { Home } from './componentes/home/home';
-// 1. Alterado aqui de { Dashboard } para { DashboardComponent }
+
 import { DashboardComponent } from './componentes/dashboard/dashboard.component'; 
 import { authGuard } from './guards/auth-guard';
+import { Receita } from './componentes/receita/receita';
+
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -20,5 +22,13 @@ export const routes: Routes = [
     component: DashboardComponent, 
     canActivate: [authGuard]
   },
-  { path: '**', redirectTo: 'login' }
+  
+{
+  path: 'receita',
+  component: Receita,
+  canActivate: [authGuard]
+},
+
+ { path: '**', redirectTo: 'login' }
+
 ];

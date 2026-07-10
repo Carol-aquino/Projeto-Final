@@ -2,38 +2,34 @@
 
   <div class="login-card">
 
-    <div class="text-center mb-4">
-      <img src="/img/logo-ford-256.png" width="90" alt="Ford">
-    </div>
+    <img src="img/LOGO2.png" class="logo" alt="Brain Finance">
 
-    <h2>Ford Motors</h2>
+    <h2 style="color:#04261E; ">Brain Finance</h2>
 
-    <p>Faça login para continuar</p>
+    <h3 class="subtitle">Seu futuro financeiro começa aqui</h3>
+
+    <p class="description">Faça login e continue sua jornada rumo a uma vida financeira mais tranquila</p>
 
     <div class="mb-3">
-      <label for="usuario">Usuário</label>
+      <label>Usuário</label>
 
       <input
-        id="usuario"
         type="text"
         class="form-control"
-        [(ngModel)]="usuario"
-        name="usuario">
+        [(ngModel)]="usuario">
     </div>
 
     <div class="mb-3">
-      <label for="senha">Senha</label>
+      <label>Senha</label>
 
       <input
-        id="senha"
         type="password"
         class="form-control"
-        [(ngModel)]="senha"
-        name="senha">
+        [(ngModel)]="senha">
     </div>
 
     <button
-      class="btn btn-primary w-100"
+      class="btn btn-success w-100"
       (click)="entrar()">
 
       Entrar

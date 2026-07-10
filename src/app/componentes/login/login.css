@@ -1,128 +1,227 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* Tela inteira */
 
 .login-container{
 
     width:100%;
-    height:100vh;
-
-   background: url('/img/ranger%20storm-2.webp');
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
+    min-height:100vh;
 
     display:flex;
     justify-content:center;
     align-items:center;
 
+    background-image:url('/img/HOME.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    padding:20px;
+
 }
+
+
+/* Card */
 
 .login-card{
 
-    width:420px;
+    width:100%;
+    max-width:430px;
 
-    background:rgba(255,255,255,.18);
+    padding:35px;
 
-    backdrop-filter:blur(12px);
+    border-radius:25px;
 
-    border-radius:20px;
+    background:rgba(255,255,255,.82);
 
-    padding:40px;
+    backdrop-filter:blur(15px);
 
-    box-shadow:0 15px 40px rgba(0,0,0,.45);
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+    text-align:center;
 
 }
+
+
+
+/* Logo */
 
 .logo{
 
-    text-align:center;
-    margin-bottom:20px;
+    width:140px;
+
+    display:block;
+
+    margin:0 auto 20px auto;
 
 }
+
+
+
+/* Título */
 
 .login-card h2{
 
-    color:#fff;
+    color:#04261E;
 
-    text-align:center;
-
-    margin-bottom:8px;
+    font-size:34px;
 
     font-weight:bold;
 
+    margin-bottom:10px;
+
 }
+
+
+
+/* Texto principal */
 
 .login-card p{
 
-    color:#fff;
+    color:#35534A;
 
-    text-align:center;
+    font-size:15px;
+
+    line-height:22px;
 
     margin-bottom:30px;
 
 }
 
-.form-group{
 
-    margin-bottom:20px;
 
-}
+/* Labels */
 
-.form-group label{
+.login-card label{
 
-    color:#fff;
+    color:#04261E;
 
     font-weight:bold;
 
     display:block;
 
+    text-align:left;
+
     margin-bottom:8px;
 
 }
 
+
+
+/* Inputs */
+
 .form-control{
 
-    width:100%;
+    height:48px;
 
-    height:45px;
+    border-radius:12px;
 
     border:none;
 
-    border-radius:10px;
+    margin-bottom:18px;
 
-    padding:10px 15px;
-
-    font-size:16px;
-
-    background:#fff;
-
-    color:#000;
+    background:white;
 
 }
+
+
 
 .form-control:focus{
 
-    outline:none;
-
-    box-shadow:0 0 8px #0d6efd;
+    box-shadow:0 0 10px #F26716;
 
 }
 
-.btn-login{
 
-    width:100%;
 
-    height:45px;
+/* Botão */
 
-    margin-top:10px;
+.btn{
+
+    height:48px;
+
+    border-radius:12px;
 
     font-size:18px;
 
     font-weight:bold;
 
-    border-radius:10px;
+    background:#084A24;
+
+    border:none;
+
+    color:white;
+
+}
+
+
+
+.btn:hover{
+
+    background:#04261E;
+
+}
+
+
+
+/* subtítulo */
+
+.subtitle{
+
+    color:#084A24;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+
+
+/* descrição */
+
+.description{
+
+    color:#35534A;
+
+    font-size:15px;
+
+    line-height:24px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* Responsividade */
+
+@media(max-width:768px){
+
+
+    .login-card{
+
+        max-width:95%;
+
+        padding:25px;
+
+    }
+
+
+    .logo{
+
+        width:120px;
+
+        margin-bottom:10px;
+
+    }
+
+
+    .login-card h2{
+
+        font-size:30px;
+
+    }
+
 
 }

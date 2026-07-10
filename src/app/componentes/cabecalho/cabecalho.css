@@ -1,0 +1,36 @@
+.logo-navbar {
+    width: 120px;
+    height: auto;
+    padding: 5px;
+}
+
+
+.navbar {
+    background: #F2EDD5 !important;
+    padding: 5px 0 !important;
+}
+
+
+.navbar-brand {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+
+.container-fluid {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+
+.nav-link {
+    color: #04261E !important;
+    font-weight: 600;
+    margin-left: 18px;
+    transition: .3s;
+}
+
+
+.nav-link:hover {
+    color: #F26716 !important;
+}

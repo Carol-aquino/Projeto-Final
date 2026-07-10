@@ -1,0 +1,121 @@
+/* ==========================
+   RODAPÉ
+========================== */
+
+.footer{
+
+    background:#04261E;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:flex-start;
+
+    flex-wrap:wrap;
+
+    gap:40px;
+
+    padding:50px;
+
+}
+
+.footer-logo{
+
+    text-align:center;
+
+}
+
+.footer-logo img{
+
+    width:90px;
+
+    margin-bottom:15px;
+
+}
+
+.footer-logo h4{
+
+    color:#F26716;
+
+    font-size:26px;
+
+    margin-bottom:10px;
+
+}
+
+.footer-logo p{
+
+    color:#DDD;
+
+}
+
+.footer-links{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.footer-links h5{
+
+    color:#F26716;
+
+    margin-bottom:15px;
+
+}
+
+.footer-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.footer-links a:hover{
+
+    color:#F26716;
+
+}
+
+.footer-info{
+
+    max-width:320px;
+
+}
+
+.footer-info h5{
+
+    color:#F26716;
+
+    margin-bottom:15px;
+
+}
+
+.footer-info p{
+
+    color:#DDD;
+
+    line-height:28px;
+
+}
+
+.footer-copy{
+
+    background:#021510;
+
+    color:#CCC;
+
+    text-align:center;
+
+    padding:15px;
+
+}
