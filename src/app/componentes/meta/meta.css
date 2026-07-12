@@ -1,0 +1,109 @@
+.meta-card {
+
+    width: 650px;
+
+    margin: 40px auto;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.meta-card h1 {
+
+    color: #04261E;
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+}
+
+.meta-card p {
+
+    text-align: center;
+
+    color: #666;
+
+    margin-bottom: 30px;
+
+}
+
+.meta-card label {
+
+    display: block;
+
+    margin-top: 18px;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+    color: #04261E;
+
+}
+
+.meta-card input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+
+}
+
+.meta-card input:focus {
+
+    outline: none;
+
+    border-color: #F26716;
+
+    box-shadow: 0 0 8px rgba(242,103,22,.25);
+
+}
+
+.btn-salvar {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 15px;
+
+    background: #F26716;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.btn-salvar:hover {
+
+    background: #04261E;
+
+    transform: translateY(-2px);
+
+}

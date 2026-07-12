@@ -1,0 +1,44 @@
+<div class="meta-card">
+
+    <h1>🎯 Nova Meta</h1>
+
+    <p>
+        Defina um objetivo financeiro e acompanhe sua evolução.
+    </p>
+
+    <label>Descrição</label>
+
+    <input
+        type="text"
+        [(ngModel)]="descricao"
+        placeholder="Ex.: Comprar Notebook">
+
+    <label>Valor da Meta</label>
+
+    <input
+        type="number"
+        [(ngModel)]="valorMeta"
+        placeholder="0,00">
+
+    <label>Valor Guardado</label>
+
+    <input
+        type="number"
+        [(ngModel)]="valorGuardado"
+        placeholder="0,00">
+
+    <label>Data Limite</label>
+
+    <input
+        type="date"
+        [(ngModel)]="dataLimite">
+
+    <button
+        class="btn-salvar"
+        (click)="salvarMeta()">
+
+        🎯 Salvar Meta
+
+    </button>
+
+</div>

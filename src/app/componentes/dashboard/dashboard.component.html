@@ -2,26 +2,25 @@
 
 <div class="container-login">
 
-    <div class="card boas-vindas">
+    <div class="boas-vindas">
 
-        <h2>
-            👋 Bem-vindo ao Brain Finance!
-        </h2>
+        <h2>👋 Bem-vindo ao Brain Finance</h2>
 
         <p>
-            Antes de acessar seu painel financeiro,
-            como podemos chamar você?
+            Antes de começar, informe seu nome.
         </p>
 
         <input
-        type="text"
-        [(ngModel)]="nomeDigitado"
-        placeholder="Digite seu nome">
+            type="text"
+            [(ngModel)]="nomeDigitado"
+            placeholder="Digite seu nome">
 
         <button
-        class="btn-start"
-        (click)="salvarNome()">
-        Continuar
+            class="btn-start"
+            (click)="salvarNome()">
+
+            Continuar
+
         </button>
 
     </div>
@@ -32,101 +31,247 @@
 
 @if(nomeUsuario){
 
-<div class="titulo">
+<!-- TOPO -->
 
-<h1>
-👋 Olá, {{nomeUsuario}}!
-</h1>
+<div class="topo">
 
-<p>
-Bem-vindo ao seu painel financeiro.
-</p>
+    <div>
+
+        <h1>👋 Olá, {{ nomeUsuario }}!</h1>
+
+        <p>Controle suas finanças de forma simples.</p>
+
+    </div>
+
+    <div class="acoes">
+
+        <button
+            routerLink="/receita"
+            class="btn btn-success">
+
+            💰 Nova Receita
+
+        </button>
+
+        <button
+            routerLink="/despesa"
+            class="btn btn-warning">
+
+            📉 Nova Despesa
+
+        </button>
+
+        <button
+            routerLink="/meta"
+            class="btn btn-primary">
+
+            🎯 Nova Meta
+
+        </button>
+
+
+    </div>
 
 </div>
 
+<!-- CARDS -->
 
-<div class="acoes">
+<div class="cards-dashboard">
 
-<button
-routerLink="/receita"
-class="btn btn-success">
-💰 Nova Receita
-</button>
+    <div class="card-financeiro">
 
-<!-- Nota: Se a sua função no TS se chama logout(), mude de sair() para logout() aqui -->
-<button
-class="btn btn-danger"
-(click)="sair()">
-🚪 Sair
-</button>
+        <h4>💰 Saldo Atual</h4>
+
+        <h2>R$ {{ saldo | number:'1.2-2' }}</h2>
+
+    </div>
+
+    <div class="card-financeiro">
+
+        <h4>📈 Receitas</h4>
+
+        <h2>R$ {{ receitas | number:'1.2-2' }}</h2>
+
+    </div>
+
+    <div class="card-financeiro">
+
+        <h4>📉 Despesas</h4>
+
+        <h2>R$ {{ despesas | number:'1.2-2' }}</h2>
+
+    </div>
+
+    <div class="card-financeiro">
+
+        <h4>📊 Economia</h4>
+
+        <h2>{{ economia }}%</h2>
+
+    </div>
 
 </div>
 
+<!-- ALERTA -->
 
 <div class="alerta-saldo">
 
-<h3>
-{{mensagemSaldo().emoji}}
-{{mensagemSaldo().texto}}
-</h3>
+    <h3>
+
+        {{ mensagemSaldo().emoji }}
+
+        {{ mensagemSaldo().texto }}
+
+    </h3>
 
 </div>
 
+<!-- MOVIMENTAÇÕES -->
 
-<div class="cards">
-
-<div class="card saldo">
-<h5>💰 Saldo Atual</h5>
-<h2>R$ {{saldo}}</h2>
-</div>
-
-<div class="card receita">
-<h5>📈 Receitas</h5>
-<h2>R$ {{receitas}}</h2>
-</div>
-
-<div class="card despesa">
-<h5>📉 Despesas</h5>
-<h2>R$ {{despesas}}</h2>
-</div>
-
-<div class="card economia">
-<h5>🎯 Economia</h5>
-<h2>{{economia}}%</h2>
-</div>
-
-</div>
-
-
-<div class="grafico">
-<h2>📊 Evolução Financeira</h2>
-<p>Em breve você poderá visualizar gráficos da sua evolução financeira.</p>
-</div>
-
-
-<!-- SEÇÃO DE MOVIMENTAÇÕES ATUALIZADA -->
 <div class="movimentacoes">
+
     <h2>💸 Últimas movimentações</h2>
 
-    @if(movimentacoes.length === 0) {
+    @if(movimentacoes.length === 0){
+
         <p>Nenhuma movimentação cadastrada.</p>
-    } @else {
-        <ul style="list-style: none; padding: 0; margin-top: 15px;">
-            @for(mov of movimentacoes; track $index) {
-                <li style="display: flex; justify-content: space-between; padding: 12px 10px; border-bottom: 1px solid #e0e0e0; background-color: #f9f9f9; margin-bottom: 5px; border-radius: 8px;">
-                    <!-- Se o campo de texto da sua receita for outro (ex: mov.nome), altere abaixo -->
-                    <span style="font-weight: 500; color: #35534A;">{{ mov.descricao || 'Receita cadastrada' }}</span>
-                    <strong style="color: #084A24;">+ R$ {{ mov.valor }}</strong>
-                </li>
-            }
-        </ul>
+
     }
+
+    @else{
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Valor</th>
+                    <th>Ações</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @for(mov of movimentacoes; track $index){
+
+                    <tr>
+
+                        <td>{{ mov.data }}</td>
+
+                        <td>{{ mov.descricao }}</td>
+
+                        <td>{{ mov.categoria }}</td>
+
+                        <td>
+
+                            @if(mov.tipo == 'Receita'){
+
+                                <span style="color:green;font-weight:bold">
+
+                                    + R$ {{ mov.valor | number:'1.2-2' }}
+
+                                </span>
+
+                            }
+
+                            @else{
+
+                                <span style="color:red;font-weight:bold">
+
+                                    - R$ {{ mov.valor | number:'1.2-2' }}
+
+                                </span>
+
+                            }
+
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="btn btn-sm btn-danger"
+                                (click)="excluirMovimentacao(mov)">
+
+                                🗑️
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    }
+
 </div>
 
+<!-- METAS -->
 
 <div class="metas">
-<h2>🎯 Minhas Metas</h2>
-<p>Você ainda não possui metas cadastradas.</p>
+
+    <h2>🎯 Minhas Metas</h2>
+
+    @if(metas.length === 0){
+
+        <p>Nenhuma meta cadastrada.</p>
+
+    }
+
+    @else{
+
+        @for(meta of metas; track $index){
+
+            <div class="meta-card">
+
+                <h3>{{ meta.descricao }}</h3>
+
+                <p class="valores-meta">
+
+                    <strong>
+                        R$ {{ meta.valorGuardado | number:'1.2-2' }}
+                    </strong>
+
+                    de
+
+                    <strong>
+                        R$ {{ meta.valorMeta | number:'1.2-2' }}
+                    </strong>
+
+                </p>
+
+                <div class="barra">
+
+                    <div
+                        class="progresso"
+                        [style.width.%]="(meta.valorGuardado / meta.valorMeta) * 100">
+
+                    </div>
+
+                </div>
+
+                <span class="porcentagem">
+
+                    {{ ((meta.valorGuardado / meta.valorMeta) * 100).toFixed(0) }}% concluído
+
+                </span>
+
+            </div>
+
+        }
+
+    }
+
 </div>
 
 }

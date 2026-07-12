@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cabecalho',
+  standalone: true,
   imports: [RouterLink],
   templateUrl: './cabecalho.html',
   styleUrl: './cabecalho.css',
@@ -12,15 +13,19 @@ export class Cabecalho {
   constructor(private router: Router) {}
 
   logout(): void {
-    // Proteção para não quebrar o SSR (Server-Side Rendering)
+
+    console.log('Logout executado');
+
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('usuario');      // Remove o login
-      localStorage.removeItem('nomeUsuario');  // Remove o nome para pedir de novo
-      localStorage.removeItem('receitas');     // Zera as finanças da tabela
-      // Se você tiver criado chaves para 'despesas' no futuro, apague-as aqui também!
+
+      localStorage.clear();
+
+      console.log('LocalStorage após limpar:', localStorage);
+
     }
-    
+
     this.router.navigate(['/login']);
+
   }
 
 }

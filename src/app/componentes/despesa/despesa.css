@@ -1,0 +1,147 @@
+.receita-container{
+
+    min-height:100vh;
+
+    background:#F2EDD5;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.receita-card{
+
+    width:650px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.receita-card h1{
+
+    color:#04261E;
+
+    text-align:center;
+
+    margin-bottom:10px;
+
+}
+
+.receita-card p{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:30px;
+
+}
+
+.receita-card label{
+
+    display:block;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+    color:#04261E;
+
+}
+
+.receita-card input,
+.receita-card select,
+.receita-card textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    transition:.3s;
+
+    box-sizing:border-box;
+
+}
+
+.receita-card input:focus,
+.receita-card select:focus,
+.receita-card textarea:focus{
+
+    outline:none;
+
+    border-color:#F26716;
+
+    box-shadow:0 0 8px rgba(242,103,22,.25);
+
+}
+
+textarea{
+
+    resize:none;
+
+}
+
+.btn-salvar{
+
+    width:100%;
+
+    margin-top:30px;
+
+    padding:15px;
+
+    background:#F26716;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.btn-salvar:hover{
+
+    background:#04261E;
+
+    transform:translateY(-2px);
+
+}
+
+@media(max-width:768px){
+
+    .receita-card{
+
+        width:100%;
+
+        padding:25px;
+
+    }
+
+}

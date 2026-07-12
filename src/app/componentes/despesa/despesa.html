@@ -1,0 +1,52 @@
+<div class="receita-card">
+
+    <h1>📉 Nova Despesa</h1>
+
+    <p>Cadastre uma nova saída financeira.</p>
+
+    <label>Descrição</label>
+
+    <input
+        type="text"
+        [(ngModel)]="descricao">
+
+    <label>Categoria</label>
+
+    <select [(ngModel)]="categoria">
+
+        <option>Alimentação</option>
+        <option>Transporte</option>
+        <option>Moradia</option>
+        <option>Lazer</option>
+        <option>Outros</option>
+
+    </select>
+
+    <label>Valor</label>
+
+    <input
+        type="number"
+        [(ngModel)]="valor">
+
+    <label>Data</label>
+
+    <input
+        type="date"
+        [(ngModel)]="data">
+
+    <label>Observação</label>
+
+    <textarea
+        rows="4"
+        [(ngModel)]="observacao">
+    </textarea>
+
+    <button
+        class="btn-salvar"
+        (click)="salvarDespesa()">
+
+        Salvar Despesa
+
+    </button>
+
+</div>
