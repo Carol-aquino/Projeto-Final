@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class AuthService {
 
-  private api = 'http://localhost:3001';
+ private api = 'https://api-projetofinal.onrender.com';
 
   constructor(private http: HttpClient) {}
 

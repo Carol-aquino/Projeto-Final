@@ -8,7 +8,7 @@ import { Transacao } from '../models/transacao';
 })
 export class TransacaoService {
 
-  private api = 'http://localhost:3001/transacoes';
+ private api = 'https://api-projetofinal.onrender.com';
 
   constructor(private http: HttpClient) {}
 

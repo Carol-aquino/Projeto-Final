@@ -12,7 +12,7 @@ import { Meta } from '../models/meta';
 export class MetaService {
 
 
-  private api = 'http://localhost:3001/metas';
+  private api = 'https://api-projetofinal.onrender.com';
 
 
   constructor(

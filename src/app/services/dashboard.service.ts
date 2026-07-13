@@ -11,7 +11,7 @@ import { Dashboard } from '../models/dashboard';
 export class DashboardService {
 
 
-  private api = 'http://localhost:3001/dashboard';
+ private api = 'https://api-projetofinal.onrender.com';
 
 
 

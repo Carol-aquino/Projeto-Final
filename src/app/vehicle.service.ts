@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class VehicleService {
 
-  private api = 'http://localhost:3001';
+  private api = 'https://api-projetofinal.onrender.com';
 
   constructor(private http: HttpClient) { }
 
